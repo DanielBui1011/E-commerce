@@ -1,0 +1,21 @@
+title,author,year,coverPrice,courseCodes
+Giáo trình Kinh tế vi mô,Tác giả mẫu 01,2021,98000,KT01
+Bài tập Kinh tế vi mô,Tác giả mẫu 02,2022,55000,KT01
+Giáo trình Kinh tế vĩ mô,Tác giả mẫu 03,2021,95000,KT02
+Bài tập Kinh tế vĩ mô,Tác giả mẫu 04,2020,52000,KT02
+Nhập môn Kinh tế học,Tác giả mẫu 05,2019,120000,KT01;KT02
+Giáo trình Kinh tế lượng,Tác giả mẫu 06,2020,110000,KT03
+Thực hành Kinh tế lượng trên máy tính,Tác giả mẫu 07,2023,85000,KT03
+Giáo trình Quản trị học,Tác giả mẫu 08,2018,89000,KD01
+Giáo trình Marketing căn bản,Tác giả mẫu 09,2022,105000,KD02
+Tình huống Marketing và Thương mại điện tử,Tác giả mẫu 10,2023,79000,KD02;KD03
+Giáo trình Thương mại điện tử,Tác giả mẫu 11,2023,115000,KD03
+Quản trị chuỗi cung ứng,Tác giả mẫu 12,2021,135000,KD04
+Logistics và chuỗi cung ứng,Tác giả mẫu 13,2022,128000,KD04;TM02
+Giao dịch thương mại quốc tế,Tác giả mẫu 14,2020,125000,TM01
+Bài tập Giao dịch thương mại quốc tế,Tác giả mẫu 15,2021,60000,TM01
+Vận tải và bảo hiểm trong ngoại thương,Tác giả mẫu 16,2019,118000,TM01;TM02
+Giáo trình Nguyên lý kế toán,Tác giả mẫu 17,2022,92000,TC01
+Bài tập Nguyên lý kế toán,Tác giả mẫu 18,2022,48000,TC01
+Giáo trình Tài chính doanh nghiệp,Tác giả mẫu 19,2021,130000,TC02
+Giáo trình Pháp luật đại cương,Tác giả mẫu 20,2020,75000,LU01
