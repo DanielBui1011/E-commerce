@@ -18,3 +18,9 @@ runConfig:
 #     value: "true"
 #     availability:
 #       - BUILD
+
+# Bỏ dấu # để chỉ nhận email trường (nhiều tên miền cách nhau bằng dấu phẩy)
+#   - variable: ALLOWED_EMAIL_DOMAINS
+#     value: "ftu.edu.vn"
+#     availability:
+#       - RUNTIME
