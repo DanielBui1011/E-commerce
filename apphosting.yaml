@@ -1,0 +1,20 @@
+# Cấu hình Firebase App Hosting (chạy trên Cloud Run).
+# https://firebase.google.com/docs/app-hosting/configure
+runConfig:
+  minInstances: 0
+  # Giới hạn thấp để chặn chi phí ngoài ý muốn trong lúc demo
+  maxInstances: 2
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+# Không cần khai báo cấu hình Firebase ở đây: App Hosting tự cấp
+# FIREBASE_WEBAPP_CONFIG và FIREBASE_CONFIG, Admin SDK dùng
+# Application Default Credentials. Secret (nếu có) đặt trong Secret Manager.
+
+# Bỏ dấu # để xem /kitchen-sink trên bản đã deploy
+# env:
+#   - variable: ENABLE_KITCHEN_SINK
+#     value: "true"
+#     availability:
+#       - BUILD

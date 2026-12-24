@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --night: #14201c; /* nền chính, xanh rêu gần đen */
+  --leather: #24352d; /* thanh điều hướng, khung */
+  --parchment: #e6d3a8; /* mặt thẻ */
+  --vellum: #f2e6c6; /* ô nhập liệu */
+  --ink: #26170f; /* chữ trên giấy */
+  --wax: #8e1b25; /* hành động chính, dấu sáp */
+  --brass: #cf9b3f; /* viền, chữ nhấn trên nền tối */
+  --verdigris: #255748; /* thành công */
+
+  /* Da bìa phụ cho gáy sách. Không có sắc đỏ: đỏ dành riêng cho hành động chính. */
+  --saddle: #553820;
+  --umber: #3a2618;
+  --moss: #41471f;
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23cf9b3f' stroke-opacity='.07'%3E%3Cpath d='M36 0 72 36 36 72 0 36ZM36 14 58 36 36 58 14 36ZM0 0l14 14M72 0 58 14M0 72l14-14M72 72 58 58'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/svg%3E");
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-night: var(--night);
+  --color-leather: var(--leather);
+  --color-parchment: var(--parchment);
+  --color-vellum: var(--vellum);
+  --color-ink: var(--ink);
+  --color-wax: var(--wax);
+  --color-brass: var(--brass);
+  --color-verdigris: var(--verdigris);
+  --font-display: var(--font-grenze), Georgia, serif;
+  --font-body: var(--font-alegreya), Georgia, serif;
+}
+
+@layer base {
+  html {
+    background: var(--night);
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-alegreya), Georgia, serif;
+    font-size: 17px;
+    line-height: 1.55;
+    /* Số thẳng hàng: số kiểu cổ làm "KT01" trông như "KTo1" */
+    font-variant-numeric: lining-nums;
+    color: var(--parchment);
+  }
+
+  /* Ánh nến hắt từ hai góc, họa tiết hình học và nhiễu hạt */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      var(--grain),
+      radial-gradient(60rem 34rem at 4% -8%, rgb(207 155 63 / 0.3), transparent 65%),
+      radial-gradient(44rem 40rem at 104% 22%, rgb(207 155 63 / 0.13), transparent 62%),
+      radial-gradient(70rem 40rem at 50% 118%, rgb(37 87 72 / 0.5), transparent 70%),
+      var(--lattice),
+      var(--night);
+    background-blend-mode: soft-light, normal, normal, normal, normal, normal;
+  }
+}
+
+@layer components {
+  /* Tiêu đề trang: 44px trên mobile, tối đa 88px */
+  .title-page {
+    font-family: var(--font-grenze), Georgia, serif;
+    font-size: clamp(2.75rem, 1.4rem + 5.6vw, 5.5rem);
+    font-weight: 850;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .title-section {
+    font-family: var(--font-grenze), Georgia, serif;
+    font-size: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .title-page em,
+  .title-section em {
+    font-style: normal;
+    font-weight: 200;
+  }
+
+  .price {
+    font-weight: 800;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+/* Vòng focus hai lớp mực và giấy: nổi trên cả nền tối lẫn giấy da, không lẫn với viền đồng */
+:root :focus-visible {
+  outline: 3px solid var(--vellum);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 3px var(--ink),
+    0 0 0 8px var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
