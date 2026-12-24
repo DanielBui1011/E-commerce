@@ -1,0 +1,30 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  padding: 1.5rem;
+  color: var(--ink);
+}
+
+/* Mặt giấy nằm ở lớp riêng để bộ lọc làm xơ mép mà không làm méo chữ */
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 3px;
+  background:
+    var(--grain),
+    radial-gradient(38% 46% at 22% 18%, rgb(255 246 218 / 0.75), transparent),
+    radial-gradient(30% 38% at 84% 70%, rgb(255 240 200 / 0.5), transparent),
+    radial-gradient(24% 30% at 70% 12%, rgb(150 104 48 / 0.2), transparent),
+    radial-gradient(26% 34% at 10% 88%, rgb(140 92 40 / 0.26), transparent),
+    var(--parchment);
+  background-blend-mode: soft-light, normal, normal, normal, normal, normal;
+  box-shadow:
+    inset 0 0 1.75rem rgb(112 70 26 / 0.42),
+    inset 0 0 3px rgb(70 40 14 / 0.75),
+    0 1.1rem 1.6rem -0.9rem rgb(0 0 0 / 0.75);
+}
+
+.rough {
+  filter: url("#rough-edge");
+}

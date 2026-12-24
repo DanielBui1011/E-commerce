@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Biến môi trường: chỉ commit file mẫu
+.env*
+!.env.example
+
+# Khóa service account: không bao giờ commit
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Firebase
+.firebase/
+*-debug.log
+*-debug.*.log
+emulator-data/
+functions/lib/
